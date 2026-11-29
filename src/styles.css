@@ -30,6 +30,8 @@
  */
 
 @theme inline {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -70,34 +72,48 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-status-scale: var(--status-scale);
+  --color-status-scale-bg: var(--status-scale-bg);
+  --color-status-change: var(--status-change);
+  --color-status-change-bg: var(--status-change-bg);
+  --color-status-stop: var(--status-stop);
+  --color-status-stop-bg: var(--status-stop-bg);
+  --color-status-hold: var(--status-hold);
+  --color-status-hold-bg: var(--status-hold-bg);
+  --color-tag-data: var(--tag-data);
+  --color-tag-data-bg: var(--tag-data-bg);
+  --color-tag-calc: var(--tag-calc);
+  --color-tag-calc-bg: var(--tag-calc-bg);
+  --color-tag-assumption: var(--tag-assumption);
+  --color-tag-assumption-bg: var(--tag-assumption-bg);
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
+  --radius: 0.375rem;
+  --background: oklch(0.978 0.004 250);
+  --foreground: oklch(0.165 0.022 255);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
+  --card-foreground: oklch(0.165 0.022 255);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
+  --popover-foreground: oklch(0.165 0.022 255);
+  --primary: oklch(0.44 0.155 252);
+  --primary-foreground: oklch(0.985 0.003 250);
+  --secondary: oklch(0.952 0.008 250);
+  --secondary-foreground: oklch(0.22 0.028 255);
+  --muted: oklch(0.952 0.008 250);
+  --muted-foreground: oklch(0.48 0.025 255);
+  --accent: oklch(0.94 0.018 250);
+  --accent-foreground: oklch(0.20 0.03 255);
+  --destructive: oklch(0.54 0.21 25);
+  --destructive-foreground: oklch(0.985 0.003 250);
+  --border: oklch(0.89 0.009 250);
+  --input: oklch(0.89 0.009 250);
+  --ring: oklch(0.44 0.155 252);
+  --chart-1: oklch(0.46 0.155 252);
+  --chart-2: oklch(0.54 0.14 172);
+  --chart-3: oklch(0.62 0.15 72);
+  --chart-4: oklch(0.52 0.18 28);
+  --chart-5: oklch(0.45 0.03 255);
   --sidebar: oklch(0.984 0.003 247.858);
   --sidebar-foreground: oklch(0.129 0.042 264.695);
   --sidebar-primary: oklch(0.208 0.042 265.755);
@@ -106,6 +122,20 @@
   --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
   --sidebar-border: oklch(0.929 0.013 255.508);
   --sidebar-ring: oklch(0.704 0.04 256.788);
+  --status-scale: oklch(0.42 0.145 155);
+  --status-scale-bg: oklch(0.94 0.045 155);
+  --status-change: oklch(0.50 0.155 68);
+  --status-change-bg: oklch(0.95 0.055 78);
+  --status-stop: oklch(0.50 0.195 25);
+  --status-stop-bg: oklch(0.95 0.045 25);
+  --status-hold: oklch(0.42 0.025 255);
+  --status-hold-bg: oklch(0.935 0.01 252);
+  --tag-data: oklch(0.40 0.13 252);
+  --tag-data-bg: oklch(0.94 0.035 252);
+  --tag-calc: oklch(0.42 0.12 185);
+  --tag-calc-bg: oklch(0.94 0.035 185);
+  --tag-assumption: oklch(0.48 0.15 62);
+  --tag-assumption-bg: oklch(0.95 0.05 72);
 }
 
 .dark {
@@ -152,5 +182,11 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
+}
+
+@utility tnum {
+  font-variant-numeric: tabular-nums;
 }
