@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Growth Center | CampusFest 2025</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#14213d;--mute:#5b6577;--line:#e3e6ec;--blue:#1d4ed8;--green:#0f8a5f;--amber:#b7791f;--red:#c0392b;--accent:#eef3ff}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1420;--card:#171e2e;--ink:#e8ecf5;--mute:#9aa6bd;--line:#2a3347;--blue:#7aa2ff;--green:#3ecf9a;--amber:#f0b64d;--red:#ff7b6b;--accent:#1c2640}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:12px 16px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header h1{font-size:16px;margin:0}header small{color:var(--mute)}
+nav{display:flex;gap:4px;flex:1}nav button,.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 12px;border-radius:8px;cursor:pointer;font:inherit}
+nav button.on{background:var(--accent);border-color:var(--blue);color:var(--blue);font-weight:600}
+.btn.primary{background:var(--blue);color:#fff;border-color:var(--blue)}.btn.danger{color:var(--red)}.btn:disabled{opacity:.5;cursor:not-allowed}
+main{max-width:1180px;margin:0 auto;padding:16px}
+.grid{display:grid;gap:12px}.g4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
+.card h3{margin:0 0 8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between;gap:8px;align-items:center}
+.big{font-size:26px;font-weight:700}.sub{color:var(--mute)}
+.bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:8px}.bar>i{display:block;height:100%;background:var(--blue)}
+.tag{font-size:10px;padding:2px 6px;border-radius:5px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.tag.FACT{color:var(--green);border-color:var(--green)}.tag.CALC{color:var(--blue);border-color:var(--blue)}.tag.ASSUME{color:var(--amber);border-color:var(--amber)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th{color:var(--mute);font-weight:600;font-size:11px;text-transform:uppercase}
+th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}.scroll{overflow-x:auto}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-weight:700;font-size:11px;color:#fff}
+.SCALE{background:var(--green)}.CHANGE{background:var(--amber)}.STOP{background:var(--red)}.HOLD{background:#7b8599}
+.fun{display:grid;grid-template-columns:90px 1fr 70px;gap:8px;align-items:center;margin:8px 0}.fun .b{height:24px;border-radius:5px}
+.warn{background:#fff4e5;border:1px solid #f0b64d;color:#7a4b00;padding:10px;border-radius:8px;margin-bottom:12px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:5px 7px;max-width:100%}
+td input[type=number]{width:84px;text-align:right}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:end}.row label{display:flex;flex-direction:column;font-size:11px;color:var(--mute);gap:3px}
+.bad{outline:2px solid var(--red)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;opacity:0;transition:.2s;pointer-events:none;z-index:50}#toast.on{opacity:1}
+#chat{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:var(--card);border-left:1px solid var(--line);display:none;flex-direction:column;z-index:20;box-shadow:-8px 0 24px rgba(0,0,0,.12)}#chat.on{display:flex}
+#chat header{position:static}#msgs{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.m{padding:8px 10px;border-radius:10px;max-width:92%;white-space:pre-wrap;word-wrap:break-word}.m.u{align-self:flex-end;background:var(--blue);color:#fff}.m.a{align-self:flex-start;background:var(--accent)}
+.m.e{background:#fdecea;color:#8a1c12}.tools{font-size:11px;color:var(--mute);margin-top:4px}
+.prop{border:1px dashed var(--blue);border-radius:10px;padding:10px;background:var(--card)}
+#cform{display:flex;gap:6px;padding:10px;border-top:1px solid var(--line)}#cform input{flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 8px}.chip{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:3px 9px;cursor:pointer;background:var(--card);color:var(--ink)}
+svg text{fill:var(--mute);font-size:10px}.defs dt{font-weight:700;margin-top:10px}.defs dd{margin:2px 0 0;color:var(--mute)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Growth Center <small>CampusFest 2025 &middot; Challenge A</small></h1>
+  <nav id="nav">
+    <button data-tab="dash" class="on">Dashboard</button>
+    <button data-tab="manage">Campaigns &amp; Tasks</button>
+    <button data-tab="defs">Data definitions</button>
+  </nav>
+  <button class="btn primary" id="chatBtn">Ask the analyst</button>
+</header>
+<main id="view"><p class="sub">Loading...</p></main>
+
+<aside id="chat" aria-label="Growth analyst chat">
+  <header><h1>Growth Analyst</h1><span style="flex:1"></span><button class="btn" id="chatClose">Close</button></header>
+  <div class="chips" id="chips"></div>
+  <div id="msgs"></div>
+  <form id="cform"><input id="cin" placeholder="Ask about funnel, channels, targets..." autocomplete="off"><button class="btn primary">Send</button></form>
+</aside>
+<div id="toast"></div>
+<script src="config.js"></script>
+<script>
+"use strict";
+/* ---------- config + REST helpers (no libraries; key is the public anon/publishable key) ---------- */
+const CFG = window.CONFIG || {};
+const hdrs = (extra) => { const h = { apikey: CFG.SUPABASE_KEY, "Content-Type": "application/json", ...(extra || {}) }; if ((CFG.SUPABASE_KEY || "").startsWith("eyJ")) h.Authorization = "Bearer " + CFG.SUPABASE_KEY; return h; };
+async function api(path, opts) {
+  const res = await fetch(CFG.SUPABASE_URL + "/rest/v1/" + path, { ...(opts || {}), headers: hdrs({ Prefer: "return=representation", ...((opts && opts.headers) || {}) }) });
+  if (!res.ok) throw new Error((await res.text()) || res.status);
+  return res.status === 204 ? [] : res.json();
+}
+
+/* ---------- state ---------- */
+const S = { tab: "dash", plan: "revised", filter: "all", funnel: [], daily: [], targets: [], assumptions: [], tasks: [], taskFilter: "all", err: null };
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const num = (x) => Number(x) || 0;
+const fmt = (x) => (x == null || isNaN(x) ? "-" : Number(x).toLocaleString("en-IN"));
+const inr = (x) => (x == null || isNaN(x) ? "-" : "Rs " + Math.round(x).toLocaleString("en-IN"));
+const pct = (x, d = 1) => (x == null || !isFinite(x) ? "-" : (x * 100).toFixed(d) + "%");
+const div = (a, b) => (b ? a / b : null);
+const A = (k, d) => { const r = S.assumptions.find((a) => a.key === k); return r ? num(r.value) : d; };
+function toast(m) { const t = document.getElementById("toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 2400); }
+
+/* ---------- analytics (all computed here from the tables) ---------- */
+function wilson(a, n) { if (!n) return [null, null]; const z = 1.96, p = a / n; const c = (p + z * z / (2 * n)) / (1 + z * z / n); const h = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / (1 + z * z / n); return [c - h, c + h]; }
+function derive(f) {
+  const id = num(f.identified), rg = num(f.registered), cf = num(f.confirmed), at = num(f.attended), sp = num(f.spend_inr);
+  const ci = wilson(at, cf), d = { ...f, id, rg, cf, at, sp, regRate: div(rg, id), cfRate: div(cf, rg), show: div(at, cf), ci, cpr: div(sp, rg), cpa: div(sp, at), opt: div(num(f.opted_out), id), small: cf < A("small_sample_n", 200) };
+  d.badge = badge(d); return d;
+}
+function badge(d) {
+  if (d.cpa != null && d.cpa > A("stop_min_cpa", 300)) return "STOP";
+  if (d.show != null && d.show < A("change_max_show", 0.7)) return "CHANGE";
+  if (d.cpa != null && d.cpa <= A("scale_max_cpa", 100) && d.ci[0] != null && d.ci[0] >= A("scale_min_show_lb", 0.8)) return "SCALE";
+  return "HOLD";
+}
+function totals() {
+  const t = { identified: 0, registered: 0, confirmed: 0, attended: 0, spend: 0 };
+  S.funnel.forEach((f) => { t.identified += num(f.identified); t.registered += num(f.registered); t.confirmed += num(f.confirmed); t.attended += num(f.attended); t.spend += num(f.spend_inr); });
+  t.walk = A("walk_ins", 0); t.visitors = t.attended + t.walk; return t;
+}
+function stepsOf(t) { const mk = (n, a, b) => ({ name: n, from: a, to: b, lost: a - b, conv: div(b, a) }); return [mk("Identified → Registered", t.identified, t.registered), mk("Registered → Confirmed", t.registered, t.confirmed), mk("Confirmed → Attended", t.confirmed, t.attended)]; }
+const plan = () => S.targets.find((t) => t.version.toLowerCase().includes(S.plan)) || S.targets[S.targets.length - 1];
+function weekly(rows, key) { const m = {}; rows.forEach((r) => { const d = new Date(r.date + "T00:00:00Z"); const dow = (d.getUTCDay() + 6) % 7; d.setUTCDate(d.getUTCDate() - dow); const k = d.toISOString().slice(0, 10); m[k] = (m[k] || 0) + num(r[key]); }); return Object.entries(m).sort(); }
+
+/* ---------- rendering ---------- */
+const tag = (t) => `<span class="tag ${t}">${{ FACT: "FROM DATA", CALC: "CALCULATED", ASSUME: "ASSUMPTION" }[t]}</span>`;
+function kpi(label, val, goal, t, shown) { const p = div(val, goal); return `<div class="card"><h3>${label}${tag(t)}</h3><div class="big">${shown ?? fmt(val)} <span class="sub" style="font-size:13px;font-weight:400">/ ${label === "Spend vs budget" ? inr(goal) : fmt(goal)}</span></div><div class="sub">${pct(p)} of target</div><div class="bar"><i style="width:${Math.min(100, (p || 0) * 100)}%"></i></div></div>`; }
+function chart(points, kind, color) {
+  if (!points.length) return "<p class='sub'>No data</p>";
+  const W = 520, H = 130, P = 26, vals = points.map((p) => p[1]), max = Math.max(...vals, 0), min = Math.min(...vals, 0), span = max - min || 1, bw = (W - 2 * P) / points.length;
+  const x = (i) => P + i * bw + bw / 2, y = (v) => P + ((max - v) / span) * (H - 2 * P), y0 = y(0);
+  const body = kind === "bar" ? points.map((p, i) => `<rect x="${x(i) - bw * .4}" y="${Math.min(y(p[1]), y0)}" width="${bw * .8}" height="${Math.abs(y0 - y(p[1]))}" fill="${color}"><title>${p[0]}: ${fmt(p[1])}</title></rect>`).join("")
+    : `<polyline fill="none" stroke="${color}" stroke-width="2" points="${points.map((p, i) => x(i) + "," + y(p[1])).join(" ")}"/>` + points.map((p, i) => `<circle cx="${x(i)}" cy="${y(p[1])}" r="3" fill="${color}"><title>${p[0]}: ${fmt(p[1])}</title></circle>`).join("");
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img"><line x1="${P}" y1="${y0}" x2="${W - P}" y2="${y0}" stroke="currentColor" opacity=".25"/><text x="2" y="${P}">${fmt(max)}</text>${min < 0 ? `<text x="2" y="${H - P}">${fmt(min)}</text>` : ""}<text x="${P}" y="${H - 6}">${points[0][0]}</text><text x="${W - P}" y="${H - 6}" text-anchor="end">${points[points.length - 1][0]}</text>${body}</svg>`;
+}
+
+function viewDash() {
+  const t = totals(), tg = plan(), st = stepsOf(t), worst = [...st].sort((a, b) => a.conv - b.conv)[0], rows = S.funnel.map(derive);
+  const key = { "Identified → Registered": "regRate", "Registered → Confirmed": "cfRate", "Confirmed → Attended": "show" }[worst.name];
+  const weak = [...rows].sort((a, b) => a[key] - b[key]).slice(0, 2).map((r) => `${esc(r.campaign_name)} (${pct(r[key])})`).join(", ");
+  const maxv = Math.max(t.identified, 1), bars = [["Identified", t.identified, "#1d4ed8"], ["Registered", t.registered, "#0f8a5f"], ["Confirmed", t.confirmed, "#b7791f"], ["Attended", t.attended, "#14532d"]];
+  const lo = A("proj_low", 0), ba = A("proj_base", 0), hi = A("proj_high", 0), g = tg ? tg.visitors : 0;
+  const dm = S.daily.filter((r) => S.filter === "all" || r.campaign_name === S.filter);
+  const noData = !S.funnel.length ? `<div class="warn">No data found. Run supabase_setup.sql in Supabase first.</div>` : "";
+  return `${noData}
+  <div class="row" style="justify-content:space-between;margin-bottom:10px"><div><b style="font-size:18px">Attendee Growth Dashboard</b><div class="sub">All metrics computed live from the database tables</div></div>
+  <div><button class="btn ${S.plan === "revised" ? "primary" : ""}" data-plan="revised">Revised plan</button> <button class="btn ${S.plan === "launch" ? "primary" : ""}" data-plan="launch">Launch plan</button></div></div>
+  <div class="grid g4">
+    ${kpi("Identified", t.identified, tg?.identified, "FACT")}${kpi("Registrations", t.registered, tg?.registrations, "FACT")}
+    ${kpi("Visitors (attended)", t.visitors, tg?.visitors, "CALC")}${kpi("Spend vs budget", t.spend, tg?.budget_inr, "FACT", inr(t.spend))}
+  </div>
+  <div class="sub" style="margin:6px 2px 12px">Visitors = ${fmt(t.attended)} attended registrants + ${fmt(t.walk)} walk-ins. Budget remaining: ${inr((tg?.budget_inr || 0) - t.spend)} (negative = over budget). Plan: ${esc(tg?.version || "-")}.</div>
+  <div class="grid g2">
+    <div class="card"><h3>Attendee funnel ${tag("FACT")}</h3>
+      ${bars.map((b, i) => `<div class="fun"><span>${b[0]}</span><div><div class="b" style="width:${(b[1] / maxv) * 100}%;background:${b[2]}"></div></div><b>${fmt(b[1])}</b></div>`).join("")}
+      <div class="sub">${st.map((s) => `${s.name}: <b>${pct(s.conv)}</b>`).join(" &middot; ")}</div></div>
+    <div class="grid" style="align-content:start">
+      <div class="card"><h3>Primary bottleneck ${tag("CALC")}</h3><div class="big" style="font-size:20px">${worst.name}</div>
+        <div style="color:var(--red);font-weight:700">-${pct(1 - worst.conv)} (${fmt(worst.lost)} lost of ${fmt(worst.from)})</div><div class="sub">Weakest campaigns on this step: ${weak}. Association, not causation.</div></div>
+      <div class="card"><h3>Projected visitors ${tag("ASSUME")}</h3>
+        <div class="grid" style="grid-template-columns:repeat(3,1fr)"><div><div class="sub">Low (no change)</div><b class="big" style="font-size:20px">${fmt(lo)}</b><div class="sub">${lo - g >= 0 ? "+" : ""}${fmt(lo - g)} vs goal</div></div>
+        <div><div class="sub">Base</div><b class="big" style="font-size:20px">${fmt(ba)}</b><div class="sub">${ba - g >= 0 ? "+" : ""}${fmt(ba - g)} vs goal</div></div>
+        <div><div class="sub">Stretch</div><b class="big" style="font-size:20px">${fmt(hi)}</b><div class="sub">${hi - g >= 0 ? "+" : ""}${fmt(hi - g)} vs goal</div></div></div>
+        <div class="sub" style="margin-top:6px">Low = current actual (data). Base/stretch = scenario model estimates, not data. Goal: ${fmt(g)}.</div></div>
+    </div></div>
+  <div class="card" style="margin-top:12px"><h3>Campaign performance, with scale / change / stop badges ${tag("CALC")}</h3><div class="scroll"><table>
+    <tr><th>Campaign</th><th>Badge</th><th>Identified</th><th>Registered</th><th>Confirmed</th><th>Attended</th><th>Spend</th><th>Reg %</th><th>Confirm %</th><th>Show % (95% range)</th><th>Rs / attendee</th><th>Rs / reg.</th><th>Opt-out %</th></tr>
+    ${rows.map((r) => `<tr><td>${esc(r.campaign_name)}</td><td><span class="badge ${r.badge}">${r.badge}</span></td><td>${fmt(r.id)}</td><td>${fmt(r.rg)}</td><td>${fmt(r.cf)}</td><td>${fmt(r.at)}</td><td>${inr(r.sp)}</td><td>${pct(r.regRate)}</td><td>${pct(r.cfRate)}</td>
+    <td>${pct(r.show)} <span class="sub">(${pct(r.ci[0])} to ${pct(r.ci[1])})</span>${r.small ? ' <span class="tag ASSUME" title="Fewer than ' + A("small_sample_n", 200) + ' confirmed: wide uncertainty">small sample</span>' : ""}</td><td>${inr(r.cpa)}</td><td>${inr(r.cpr)}</td><td>${pct(r.opt)}</td></tr>`).join("")}</table></div>
+    <div class="sub" style="margin-top:6px">Badge rules (edit under Campaigns &amp; Tasks): STOP if Rs/attendee &gt; ${A("stop_min_cpa", 300)}; CHANGE if show &lt; ${pct(A("change_max_show", .7), 0)}; SCALE if Rs/attendee &le; ${A("scale_max_cpa", 100)} and show-rate lower bound &ge; ${pct(A("scale_min_show_lb", .8), 0)}; else HOLD. Thresholds are proposals (assumptions).</div></div>
+  <div class="card" style="margin-top:12px"><h3>What is driving changes: weekly trend ${tag("FACT")}</h3>
+    <div class="row" style="margin-bottom:8px"><label>Campaign<select id="flt"><option value="all">All campaigns</option>${S.funnel.map((f) => `<option ${S.filter === f.campaign_name ? "selected" : ""}>${esc(f.campaign_name)}</option>`).join("")}</select></label></div>
+    <div class="grid g2"><div><b>Spend per week (Rs)</b>${chart(weekly(dm, "spend_inr"), "bar", "#1d4ed8")}</div><div><b>Registration form starts per week</b>${chart(weekly(dm, "registration_starts"), "line", "#0f8a5f")}</div></div>
+    <div class="sub">Form starts are anonymous events, not distinct people. Spend shown is the net ledger (debits minus credits).</div></div>`;
+}
+
+function viewManage() {
+  const rows = S.funnel, tasks = S.tasks.filter((t) => S.taskFilter === "all" || t.status === S.taskFilter);
+  return `<div class="card"><h3>Edit campaign numbers (saves to the database and updates the dashboard and chatbot) ${tag("FACT")}</h3><div class="scroll"><table>
+   <tr><th>Campaign</th><th>Identified</th><th>Registered</th><th>Confirmed</th><th>Attended</th><th>Spend (Rs)</th><th>Opt-outs</th><th></th></tr>
+   ${rows.map((f) => `<tr data-cid="${esc(f.campaign_id)}"><td>${esc(f.campaign_name)}</td>${["identified", "registered", "confirmed", "attended", "spend_inr", "opted_out"].map((k) => `<td><input type="number" min="0" data-k="${k}" value="${num(f[k])}"></td>`).join("")}<td><button class="btn" data-save-f="${esc(f.campaign_id)}">Save</button></td></tr>`).join("")}</table></div>
+   <div class="sub">Rule: attended &le; confirmed &le; registered &le; identified. Invalid rows will not save.</div></div>
+  <div class="card" style="margin-top:12px"><h3>Assumptions &amp; thresholds ${tag("ASSUME")}</h3><div class="scroll"><table><tr><th>Assumption</th><th>Type</th><th>Value</th><th></th></tr>
+   ${S.assumptions.map((a) => `<tr><td>${esc(a.label)}<div class="sub" style="white-space:normal">${esc(a.note || "")}</div></td><td>${esc(a.type)}</td><td><input type="number" step="any" data-akey="${esc(a.key)}" value="${num(a.value)}"></td><td><button class="btn" data-save-a="${esc(a.key)}">Save</button></td></tr>`).join("")}</table></div></div>
+  <div class="card" style="margin-top:12px"><h3>Tasks &amp; action items</h3>
+   <form id="tform" class="row"><label>Task<input name="title" required placeholder="e.g. Pilot WhatsApp reminders" style="min-width:240px"></label>
+    <label>Campaign<select name="campaign"><option value="">(none)</option>${S.funnel.map((f) => `<option>${esc(f.campaign_name)}</option>`).join("")}</select></label>
+    <label>Owner<input name="owner" placeholder="Owner"></label><label>Due date<input name="due_date" type="date"></label>
+    <label>Status<select name="status"><option>todo</option><option>doing</option><option>done</option></select></label><button class="btn primary">Add task</button></form>
+   <div class="row" style="margin:10px 0"><label>Filter<select id="tfilter">${["all", "todo", "doing", "done"].map((s) => `<option ${S.taskFilter === s ? "selected" : ""}>${s}</option>`).join("")}</select></label><span class="sub">${S.tasks.length} task(s) total</span></div>
+   <div class="scroll"><table><tr><th>Task</th><th>Campaign</th><th>Owner</th><th>Due</th><th>Status</th><th>Created by</th><th></th></tr>
+   ${tasks.map((t) => `<tr><td style="white-space:normal">${esc(t.title)}</td><td>${esc(t.campaign || "-")}</td><td>${esc(t.owner || "-")}</td><td>${esc(t.due_date || "-")}</td>
+    <td><select data-tstatus="${t.id}">${["todo", "doing", "done"].map((s) => `<option ${t.status === s ? "selected" : ""}>${s}</option>`).join("")}</select></td><td>${esc(t.created_by || "")}</td><td><button class="btn danger" data-del="${t.id}">Delete</button></td></tr>`).join("") || `<tr><td colspan="7" class="sub">No tasks yet.</td></tr>`}</table></div></div>`;
+}
+
+function viewDefs() {
+  return `<div class="card defs"><h3>How the data was cleaned and every metric defined</h3>
+  <p class="sub">Source: the provided Attendee dataset, treated as the previous edition (fictional CampusFest 2025, 12-13 Apr 2025). Cleaning is reproducible with <code>scripts/clean_data.py</code>. Every figure is labelled ${tag("FACT")} ${tag("CALC")} ${tag("ASSUME")}.</p>
+  <dl><dt>Cleaning rules (from the dataset Read me)</dt><dd>1) Deduplicate by stable ID (daily marketing: 2 rows, registration history: 4, check-ins: 20). 2) Keep person_type = external only (3,625 people); 60 internal/staff/test identities dropped. 3) Registration status = latest history row per registration. 4) Attended = unique external person with an admitted + verified check-in (50 denied and 30 pending/unverified excluded).</dd>
+  <dt>Identified</dt><dd>External people attributed to a campaign (3,500). ${tag("FACT")}</dd>
+  <dt>Registered / Confirmed</dt><dd>External registrations (2,800), and those whose latest status is confirmed (2,500). Cancelled, waitlisted and interested-only people had zero attendance. ${tag("FACT")}</dd>
+  <dt>Attended and Visitors</dt><dd>Attended = registrants with a verified admission (1,925). Visitors = attended + 125 walk-ins (no registration or campaign) = 2,050, the metric the target is set on. ${tag("FACT")}</dd>
+  <dt>Show rate</dt><dd>Attended / confirmed. The 95% range is the Wilson interval; it reflects sampling noise only, not attribution bias. Campaigns with fewer than 200 confirmed are flagged small sample. ${tag("CALC")}</dd>
+  <dt>Cost per attendee / registration</dt><dd>Net spend / attended (or registered). Spend is the net ledger (debits minus credits). Walk-ins are excluded because they have no campaign. ${tag("CALC")}</dd>
+  <dt>Bottleneck</dt><dd>The funnel step with the lowest conversion (largest relative drop). ${tag("CALC")}</dd>
+  <dt>Badges</dt><dd>Rule-based on cost per attendee and the show-rate range. Thresholds are proposals, editable under Campaigns &amp; Tasks. ${tag("ASSUME")}</dd>
+  <dt>Projected visitors</dt><dd>Low = current actual. Base and stretch come from a separate scenario model (show-rate recovery, waitlist conversion, budget reallocation, headroom spend, with an overlap haircut). They are assumptions, not data. ${tag("ASSUME")}</dd>
+  <dt>Not in the data</dt><dd>Venue capacity, market size, revenue or ticket price, tool costs, college-level or age breakdown. The chatbot will say it can't answer these.</dd>
+  <dt>Cautions</dt><dd>Reach, clicks and sessions are anonymous events, not distinct people; they are never used as audience size. Attribution is association, not causation.</dd></dl></div>`;
+}
+
+function render() {
+  const v = document.getElementById("view");
+  if (!CFG.SUPABASE_URL || !CFG.SUPABASE_KEY) { v.innerHTML = `<div class="warn"><b>Setup needed:</b> open <code>config.js</code> and add your Supabase URL and anon/publishable key.</div>`; return; }
+  if (S.err) { v.innerHTML = `<div class="warn"><b>Could not load data:</b> ${esc(S.err)}<br>Check config.js, and that supabase_setup.sql has been run.</div>`; return; }
+  v.innerHTML = { dash: viewDash, manage: viewManage, defs: viewDefs }[S.tab]();
+  document.querySelectorAll("#nav button").forEach((b) => b.classList.toggle("on", b.dataset.tab === S.tab));
+}
+
+async function load() {
+  try {
+    const [funnel, daily, targets, assumptions, tasks] = await Promise.all([api("campaign_funnel?select=*&order=campaign_id"), api("daily_metrics?select=*&order=date&limit=5000"), api("targets?select=*&order=effective_at"), api("assumptions?select=*&order=key"), api("tasks?select=*&order=id.desc")]);
+    Object.assign(S, { funnel, daily, targets, assumptions, tasks, err: null });
+  } catch (e) { S.err = String(e.message || e); }
+  render();
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click", async (e) => {
+  const t = e.target.closest("button,.chip"); if (!t) return;
+  if (t.dataset.tab) { S.tab = t.dataset.tab; render(); }
+  else if (t.dataset.plan) { S.plan = t.dataset.plan; render(); }
+  else if (t.dataset.saveF) {
+    const tr = t.closest("tr"), body = {}; tr.querySelectorAll("input").forEach((i) => (body[i.dataset.k] = Math.round(num(i.value))));
+    if (!(body.attended <= body.confirmed && body.confirmed <= body.registered && body.registered <= body.identified)) { tr.classList.add("bad"); return toast("Invalid: need attended ≤ confirmed ≤ registered ≤ identified"); }
+    tr.classList.remove("bad");
+    try { await api("campaign_funnel?campaign_id=eq." + encodeURIComponent(t.dataset.saveF), { method: "PATCH", body: JSON.stringify(body) }); await load(); toast("Saved. Dashboard and chatbot now use the new numbers."); } catch (er) { toast("Save failed: " + er.message); }
+  } else if (t.dataset.saveA) {
+    const inp = document.querySelector(`input[data-akey="${t.dataset.saveA}"]`);
+    try { await api("assumptions?key=eq." + encodeURIComponent(t.dataset.saveA), { method: "PATCH", body: JSON.stringify({ value: num(inp.value) }) }); await load(); toast("Assumption saved."); } catch (er) { toast("Save failed: " + er.message); }
+  } else if (t.dataset.del) {
+    if (!confirm("Delete this task?")) return;
+    try { await api("tasks?id=eq." + t.dataset.del, { method: "DELETE" }); await load(); toast("Task deleted."); } catch (er) { toast("Delete failed: " + er.message); }
+  } else if (t.id === "chatBtn") { document.getElementById("chat").classList.add("on"); document.getElementById("cin").focus(); }
+  else if (t.id === "chatClose") document.getElementById("chat").classList.remove("on");
+  else if (t.classList.contains("chip")) { document.getElementById("cin").value = t.textContent; document.getElementById("cform").requestSubmit(); }
+  else if (t.dataset.confirm !== undefined) confirmProposal(t);
+  else if (t.dataset.dismiss !== undefined) t.closest(".prop").remove();
+});
+document.addEventListener("change", async (e) => {
+  const t = e.target;
+  if (t.id === "flt") { S.filter = t.value; render(); }
+  else if (t.id === "tfilter") { S.taskFilter = t.value; render(); }
+  else if (t.dataset.tstatus) { try { await api("tasks?id=eq." + t.dataset.tstatus, { method: "PATCH", body: JSON.stringify({ status: t.value }) }); await load(); toast("Status updated."); } catch (er) { toast("Update failed: " + er.message); } }
+});
+document.addEventListener("submit", async (e) => {
+  if (e.target.id === "tform") {
+    e.preventDefault(); const f = Object.fromEntries(new FormData(e.target)); if (!f.due_date) delete f.due_date; if (!f.campaign) delete f.campaign;
+    try { await api("tasks", { method: "POST", body: JSON.stringify({ ...f, created_by: "user" }) }); await load(); toast("Task added."); } catch (er) { toast("Add failed: " + er.message); }
+  } else if (e.target.id === "cform") { e.preventDefault(); send(); }
+});
+
+/* ---------- chat ---------- */
+const hist = [];
+const msgs = () => document.getElementById("msgs");
+function addMsg(cls, text, extra) { const d = document.createElement("div"); d.className = "m " + cls; d.textContent = text; if (extra) d.append(extra); msgs().append(d); msgs().scrollTop = msgs().scrollHeight; return d; }
+document.getElementById("chips").innerHTML = ["Why are we behind?", "Which channel should we cut?", "What is revenue per attendee?", "Move Rs 30000 from Creator Partners to College Partnerships"].map((q) => `<span class="chip">${esc(q)}</span>`).join("");
+addMsg("a", "Hi, I'm the Growth Analyst. I answer only from your campaign data and label facts, assumptions and gaps. Try a suggestion above.");
+async function send() {
+  const inp = document.getElementById("cin"), q = inp.value.trim(); if (!q) return; inp.value = ""; addMsg("u", q);
+  hist.push({ role: "user", parts: [{ text: q }] }); const wait = addMsg("a", "Analysing...");
+  try {
+    const res = await fetch(CFG.SUPABASE_URL + "/functions/v1/chat", { method: "POST", headers: hdrs(), body: JSON.stringify({ messages: hist }) });
+    const j = await res.json(); if (!res.ok || j.error) throw new Error(j.error || res.status);
+    wait.remove(); hist.push({ role: "model", parts: [{ text: j.text }] });
+    const used = (j.tools_used || []).map((t) => t.name); const m = addMsg("a", j.text);
+    if (used.length) { const x = document.createElement("div"); x.className = "tools"; x.textContent = "Tools used: " + [...new Set(used)].join(", "); m.append(x); }
+    if (j.proposal) { const p = document.createElement("div"); p.className = "prop"; p.dataset.draft = JSON.stringify(j.proposal);
+      p.innerHTML = `<b>Proposed task (not saved yet)</b><div>${esc(j.proposal.title)}</div><div class="sub">Owner: ${esc(j.proposal.owner || "-")} &middot; Campaign: ${esc(j.proposal.campaign || "-")} &middot; Due: ${esc(j.proposal.due_date || "-")}</div><div class="row" style="margin-top:8px"><button class="btn primary" data-confirm>Confirm</button><button class="btn" data-dismiss>Dismiss</button></div>`; msgs().append(p); msgs().scrollTop = msgs().scrollHeight; }
+  } catch (er) { wait.remove(); hist.pop(); addMsg("e", "Chat error: " + er.message + ". If this is the first run, check that the 'chat' function is deployed and GEMINI_API_KEY is set."); }
+}
+async function confirmProposal(btn) {
+  const p = btn.closest(".prop"), d = JSON.parse(p.dataset.draft); btn.disabled = true;
+  const body = { title: d.title, created_by: "chatbot (confirmed by user)" }; ["owner", "campaign", "due_date"].forEach((k) => d[k] && (body[k] = d[k]));
+  try { await api("tasks", { method: "POST", body: JSON.stringify(body) }); p.innerHTML = "<b>Task created.</b> It now appears under Campaigns &amp; Tasks."; await load(); } catch (er) { btn.disabled = false; toast("Could not save task: " + er.message); }
+}
+load();
+</script>
+</body>
+</html>
