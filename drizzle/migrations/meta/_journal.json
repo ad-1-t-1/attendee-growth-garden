@@ -8,6 +8,13 @@
       "when": 1795945453204,
       "tag": "0000_create_growth_center_schema",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795948703134,
+      "tag": "0001_real_campaign_and_daily_metrics_fields",
+      "breakpoints": true
     }
   ]
 }

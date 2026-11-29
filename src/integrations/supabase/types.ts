@@ -51,6 +51,7 @@ export type Database = {
           confirmed: number
           id: string
           identified: number
+          opted_out: number
           registered: number
           spend_inr: number
           updated_at: string
@@ -61,6 +62,7 @@ export type Database = {
           confirmed?: number
           id?: string
           identified?: number
+          opted_out?: number
           registered?: number
           spend_inr?: number
           updated_at?: string
@@ -71,6 +73,7 @@ export type Database = {
           confirmed?: number
           id?: string
           identified?: number
+          opted_out?: number
           registered?: number
           spend_inr?: number
           updated_at?: string
@@ -112,23 +115,35 @@ export type Database = {
       daily_metrics: {
         Row: {
           campaign_name: string
+          clicks: number | null
           date: string
           id: string
+          impressions: number | null
+          landing_page_sessions: number | null
           registration_starts: number
+          reported_reach: number | null
           spend_inr: number
         }
         Insert: {
           campaign_name: string
+          clicks?: number | null
           date: string
           id?: string
+          impressions?: number | null
+          landing_page_sessions?: number | null
           registration_starts?: number
+          reported_reach?: number | null
           spend_inr?: number
         }
         Update: {
           campaign_name?: string
+          clicks?: number | null
           date?: string
           id?: string
+          impressions?: number | null
+          landing_page_sessions?: number | null
           registration_starts?: number
+          reported_reach?: number | null
           spend_inr?: number
         }
         Relationships: [

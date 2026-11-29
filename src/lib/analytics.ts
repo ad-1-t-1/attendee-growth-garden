@@ -25,6 +25,29 @@ export const DEFAULT_THRESHOLDS: DecisionThresholds = {
   smallSampleCutoff: 200,
 };
 
+// Existing decision rules remain editable without inserting sample scenario rows.
+export const DEFAULT_THRESHOLD_ROWS: AssumptionRow[] = [
+  ["scale_max_cpa", "SCALE max CPA (INR)", DEFAULT_THRESHOLDS.scaleMaxCpa],
+  ["scale_min_show_lb", "SCALE min show-rate 95% LB (%)", DEFAULT_THRESHOLDS.scaleMinShowLb],
+  ["change_max_show", "CHANGE max show rate (%)", DEFAULT_THRESHOLDS.changeMaxShow],
+  ["stop_min_cpa", "STOP min CPA (INR)", DEFAULT_THRESHOLDS.stopMinCpa],
+  ["small_sample_n", "Small sample cutoff (confirmed)", DEFAULT_THRESHOLDS.smallSampleCutoff],
+].map(([key, label, value]) => ({
+  id: String(key), key: String(key), label: String(label), type: "threshold",
+  low: Number(value), base: Number(value), high: Number(value),
+}));
+
+export function computeVisitorOutcomes(summary: Pick<FunnelSummary, "attended">, assumptions: AssumptionRow[]) {
+  const walkIns = Number(assumptions.find((a) => a.key === "walk_ins")?.base ?? 0);
+  const actual = summary.attended + walkIns;
+  const projection = assumptions.find((a) => a.key === "projected_visitors");
+  return {
+    walkIns,
+    actual,
+    projection: projection ? { low: actual, base: Number(projection.base), high: Number(projection.high) } : null,
+  };
+}
+
 export interface WilsonResult {
   rate: number;
   lower: number;

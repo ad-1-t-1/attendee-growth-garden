@@ -7,6 +7,7 @@ import {
   aggregateDailyMetrics,
   computeCampaignMetrics,
   computeFunnelSummary,
+  computeVisitorOutcomes,
   extractThresholds,
   formatInr,
   formatInt,
@@ -62,7 +63,8 @@ function DashboardPage() {
   const campaignRows = data.funnels.map((f) => computeCampaignMetrics(f, thresholds));
   const activeTarget =
     data.targets.find((t) => t.version === planVersion) ?? data.targets[0] ?? null;
-  const projection = data.assumptions.find((a) => a.key === "projected_visitors") ?? null;
+  const visitors = computeVisitorOutcomes(summary, data.assumptions);
+  const projection = visitors.projection;
   const dailyPoints = aggregateDailyMetrics(data.dailyMetrics, trendCampaign);
 
   const kpis = activeTarget
@@ -80,8 +82,8 @@ function DashboardPage() {
           fmt: formatInt,
         },
         {
-          label: "Visitors (Attended)",
-          actual: summary.attended,
+          label: "Visitors",
+          actual: visitors.actual,
           target: activeTarget.visitors,
           fmt: formatInt,
         },
@@ -157,6 +159,11 @@ function DashboardPage() {
                   style={{ width: `${clamped}%` }}
                 />
               </div>
+              {k.label === "Visitors" && (
+                <p className="mt-1.5 text-[10px] text-muted-foreground">
+                  {formatInt(summary.attended)} registrants attended + {formatInt(visitors.walkIns)} walk-ins
+                </p>
+              )}
             </div>
           );
         })}
@@ -217,18 +224,21 @@ function DashboardPage() {
                   <div className="font-mono text-sm font-semibold text-foreground">
                     {formatInt(Number(projection.low))}
                   </div>
+                  <div className="mt-1 text-[9px] text-tag-data">CURRENT ACTUAL · NO IMPROVEMENT</div>
                 </div>
                 <div className="rounded border border-primary/25 bg-accent/60 px-2 py-1.5">
                   <div className="text-[10px] uppercase text-primary">Base</div>
                   <div className="font-mono text-sm font-bold text-foreground">
                     {formatInt(Number(projection.base))}
                   </div>
+                  <div className="mt-1 text-[9px] text-tag-assumption">ASSUMPTION</div>
                 </div>
                 <div className="rounded bg-muted/50 px-2 py-1.5">
                   <div className="text-[10px] uppercase text-muted-foreground">High</div>
                   <div className="font-mono text-sm font-semibold text-foreground">
                     {formatInt(Number(projection.high))}
                   </div>
+                  <div className="mt-1 text-[9px] text-tag-assumption">ASSUMPTION</div>
                 </div>
               </div>
             ) : (
@@ -274,6 +284,7 @@ function DashboardPage() {
                 <th className="px-2.5 py-2 text-right">Reg (Reg/Id)</th>
                 <th className="px-2.5 py-2 text-right">Conf (Conf/Reg)</th>
                 <th className="px-2.5 py-2 text-right">Attended</th>
+                <th className="px-2.5 py-2 text-right">Opted Out</th>
                 <th className="px-2.5 py-2 text-right">Show Rate (95% Wilson)</th>
                 <th className="px-2.5 py-2 text-right">Spend</th>
                 <th className="px-2.5 py-2 text-right">CPA</th>
@@ -313,6 +324,7 @@ function DashboardPage() {
                   <td className="px-2.5 py-2 text-right font-semibold">
                     {formatInt(row.funnel.attended)}
                   </td>
+                  <td className="px-2.5 py-2 text-right">{formatInt(row.funnel.opted_out)}</td>
                   <td className="whitespace-nowrap px-2.5 py-2 text-right font-mono text-[11px]">
                     {row.showWilson ? (
                       <>

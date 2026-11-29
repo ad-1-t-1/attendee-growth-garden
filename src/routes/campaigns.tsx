@@ -4,6 +4,7 @@ import { growthDatasetQueryOptions } from "@/lib/growth-queries";
 import { CampaignsSection } from "@/components/CampaignsSection";
 import { TasksSection } from "@/components/TasksSection";
 import { AssumptionsSection } from "@/components/AssumptionsSection";
+import { computeFunnelSummary, computeVisitorOutcomes } from "@/lib/analytics";
 
 export const Route = createFileRoute("/campaigns")({
   loader: ({ context }) => context.queryClient.ensureQueryData(growthDatasetQueryOptions()),
@@ -40,7 +41,7 @@ function CampaignsPage() {
 
       <CampaignsSection campaigns={data.campaigns} funnels={data.funnels} />
       <TasksSection tasks={data.tasks} campaigns={data.campaigns} />
-      <AssumptionsSection assumptions={data.assumptions} />
+      <AssumptionsSection assumptions={data.assumptions} actualVisitors={computeVisitorOutcomes(computeFunnelSummary(data.funnels), data.assumptions).actual} />
     </div>
   );
 }

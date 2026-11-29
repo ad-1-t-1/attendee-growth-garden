@@ -20,6 +20,7 @@ interface CampaignFormState {
   registered: string;
   confirmed: string;
   attended: string;
+  opted_out: string;
   spend_inr: string;
 }
 
@@ -31,6 +32,7 @@ const EMPTY_FORM: CampaignFormState = {
   registered: "0",
   confirmed: "0",
   attended: "0",
+  opted_out: "0",
   spend_inr: "0",
 };
 
@@ -68,6 +70,7 @@ export function CampaignsSection({ campaigns, funnels }: CampaignsSectionProps) 
       const registered = parseNonNeg(newForm.registered, "Registered");
       const confirmed = parseNonNeg(newForm.confirmed, "Confirmed");
       const attended = parseNonNeg(newForm.attended, "Attended");
+      const opted_out = parseNonNeg(newForm.opted_out, "Opted out");
       const spend_inr = parseNonNeg(newForm.spend_inr, "Spend (INR)");
 
       const { error: cErr } = await supabase
@@ -81,6 +84,7 @@ export function CampaignsSection({ campaigns, funnels }: CampaignsSectionProps) 
         registered,
         confirmed,
         attended,
+        opted_out,
         spend_inr,
       });
       if (fErr) throw fErr;
@@ -107,6 +111,7 @@ export function CampaignsSection({ campaigns, funnels }: CampaignsSectionProps) 
       registered: String(f?.registered ?? 0),
       confirmed: String(f?.confirmed ?? 0),
       attended: String(f?.attended ?? 0),
+      opted_out: String(f?.opted_out ?? 0),
       spend_inr: String(f?.spend_inr ?? 0),
     });
   }
@@ -124,6 +129,7 @@ export function CampaignsSection({ campaigns, funnels }: CampaignsSectionProps) 
       const registered = parseNonNeg(editForm.registered, "Registered");
       const confirmed = parseNonNeg(editForm.confirmed, "Confirmed");
       const attended = parseNonNeg(editForm.attended, "Attended");
+      const opted_out = parseNonNeg(editForm.opted_out, "Opted out");
       const spend_inr = parseNonNeg(editForm.spend_inr, "Spend (INR)");
 
       const { error: cErr } = await supabase
@@ -139,6 +145,7 @@ export function CampaignsSection({ campaigns, funnels }: CampaignsSectionProps) 
           registered,
           confirmed,
           attended,
+          opted_out,
           spend_inr,
           updated_at: new Date().toISOString(),
         },
@@ -219,6 +226,10 @@ export function CampaignsSection({ campaigns, funnels }: CampaignsSectionProps) 
             <label className="text-[10px] font-semibold uppercase text-muted-foreground">Spend (INR)</label>
             <input type="number" min={0} className={inputCls} value={newForm.spend_inr} onChange={(e) => setNewForm({ ...newForm, spend_inr: e.target.value })} />
           </div>
+          <div>
+            <label className="text-[10px] font-semibold uppercase text-muted-foreground">Opted Out</label>
+            <input aria-label="Opted out" type="number" min={0} className={inputCls} value={newForm.opted_out} onChange={(e) => setNewForm({ ...newForm, opted_out: e.target.value })} />
+          </div>
           <div className="flex items-end">
             <Button type="submit" size="sm" className="h-7 w-full text-xs" disabled={busy}>
               Save
@@ -238,6 +249,7 @@ export function CampaignsSection({ campaigns, funnels }: CampaignsSectionProps) 
               <th className="px-2.5 py-2 text-right">Registered</th>
               <th className="px-2.5 py-2 text-right">Confirmed</th>
               <th className="px-2.5 py-2 text-right">Attended</th>
+              <th className="px-2.5 py-2 text-right">Opted Out</th>
               <th className="px-2.5 py-2 text-right">Spend (INR)</th>
               <th className="px-2.5 py-2 text-right">Actions</th>
             </tr>
@@ -259,24 +271,25 @@ export function CampaignsSection({ campaigns, funnels }: CampaignsSectionProps) 
                     {isEditing ? (
                       <input className={inputCls} value={editForm.channel} onChange={(e) => setEditForm({ ...editForm, channel: e.target.value })} />
                     ) : (
-                      c.channel
+                      c.channel || "—"
                     )}
                   </td>
                   <td className="px-2.5 py-2">
                     {isEditing ? (
                       <select className={inputCls} value={editForm.status} onChange={(e) => setEditForm({ ...editForm, status: e.target.value })}>
+                        <option value="">—</option>
                         <option value="active">active</option>
                         <option value="paused">paused</option>
                         <option value="completed">completed</option>
                       </select>
                     ) : (
-                      <span className="font-mono text-[11px] uppercase text-muted-foreground">{c.status}</span>
+                      <span className="font-mono text-[11px] uppercase text-muted-foreground">{c.status || "—"}</span>
                     )}
                   </td>
-                  {(["identified", "registered", "confirmed", "attended"] as const).map((field) => (
+                  {(["identified", "registered", "confirmed", "attended", "opted_out"] as const).map((field) => (
                     <td key={field} className="px-2.5 py-2 text-right tnum">
                       {isEditing ? (
-                        <input type="number" min={0} className={`${inputCls} w-20 text-right`} value={editForm[field]} onChange={(e) => setEditForm({ ...editForm, [field]: e.target.value })} />
+                        <input aria-label={field} type="number" min={0} className={`${inputCls} w-20 text-right`} value={editForm[field]} onChange={(e) => setEditForm({ ...editForm, [field]: e.target.value })} />
                       ) : (
                         formatInt(f?.[field] ?? 0)
                       )}
@@ -315,7 +328,7 @@ export function CampaignsSection({ campaigns, funnels }: CampaignsSectionProps) 
             })}
             {campaigns.length === 0 && (
               <tr>
-                <td colSpan={9} className="px-3 py-6 text-center text-muted-foreground">
+                <td colSpan={10} className="px-3 py-6 text-center text-muted-foreground">
                   No campaigns yet. Click "Add Campaign" to create one.
                 </td>
               </tr>

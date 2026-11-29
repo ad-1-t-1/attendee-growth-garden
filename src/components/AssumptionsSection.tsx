@@ -5,14 +5,15 @@ import { Check } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { GROWTH_QUERY_KEY } from "@/lib/growth-queries";
-import type { AssumptionRow } from "@/lib/analytics";
+import { DEFAULT_THRESHOLD_ROWS, type AssumptionRow } from "@/lib/analytics";
 
-export function AssumptionsSection({ assumptions }: { assumptions: AssumptionRow[] }) {
+export function AssumptionsSection({ assumptions, actualVisitors }: { assumptions: AssumptionRow[]; actualVisitors: number }) {
   const queryClient = useQueryClient();
+  const rows = [...assumptions, ...DEFAULT_THRESHOLD_ROWS.filter((row) => !assumptions.some((a) => a.key === row.key))];
   const [drafts, setDrafts] = useState<Record<string, { low: string; base: string; high: string }>>(
     () =>
       Object.fromEntries(
-        assumptions.map((a) => [a.id, { low: String(a.low), base: String(a.base), high: String(a.high) }]),
+         rows.map((a) => [a.id, { low: String(a.low), base: String(a.base), high: String(a.high) }]),
       ),
   );
   const [savingId, setSavingId] = useState<string | null>(null);
@@ -20,9 +21,9 @@ export function AssumptionsSection({ assumptions }: { assumptions: AssumptionRow
   async function handleSave(a: AssumptionRow) {
     const d = drafts[a.id];
     if (!d) return;
-    const low = Number(d.low);
+    const low = a.key === "projected_visitors" ? actualVisitors : a.type === "data" || a.type === "threshold" ? Number(d.base) : Number(d.low);
     const base = Number(d.base);
-    const high = Number(d.high);
+    const high = a.type === "data" || a.type === "threshold" ? Number(d.base) : Number(d.high);
     if (![low, base, high].every((n) => Number.isFinite(n) && n >= 0)) {
       toast.error("Assumption values must be non-negative numbers.");
       return;
@@ -32,8 +33,7 @@ export function AssumptionsSection({ assumptions }: { assumptions: AssumptionRow
     try {
       const { error } = await supabase
         .from("assumptions")
-        .update({ low, base, high })
-        .eq("id", a.id);
+        .upsert({ key: a.key, label: a.label, type: a.type, low, base, high }, { onConflict: "key" });
       if (error) throw error;
       await queryClient.invalidateQueries({ queryKey: GROWTH_QUERY_KEY });
       toast.success(`Updated "${a.label}"`);
@@ -69,7 +69,7 @@ export function AssumptionsSection({ assumptions }: { assumptions: AssumptionRow
             </tr>
           </thead>
           <tbody className="divide-y divide-border">
-            {assumptions.map((a) => {
+            {rows.map((a) => {
               const d = drafts[a.id] ?? { low: String(a.low), base: String(a.base), high: String(a.high) };
               return (
                 <tr key={a.id} className="hover:bg-muted/30">
@@ -78,23 +78,25 @@ export function AssumptionsSection({ assumptions }: { assumptions: AssumptionRow
                     <span className="ml-2 font-mono text-[10px] text-muted-foreground">{a.key}</span>
                   </td>
                   <td className="whitespace-nowrap px-2.5 py-2 font-mono text-[10px] uppercase text-tag-assumption">
-                    {a.type}
+                    {a.type === "data" ? "FROM DATA" : a.type === "projection" ? "ASSUMPTION" : "threshold"}
                   </td>
                   {(["low", "base", "high"] as const).map((field) => (
                     <td key={field} className="px-2.5 py-2 text-right">
-                      <input
+                      {a.type !== "projection" && field !== "base" ? "—" : <input
+                        aria-label={`${a.label} ${field}`}
                         type="number"
                         min={0}
                         step="any"
                         className={inputCls}
-                        value={d[field]}
+                        value={a.key === "projected_visitors" && field === "low" ? String(actualVisitors) : d[field]}
+                        readOnly={a.key === "projected_visitors" && field === "low"}
                         onChange={(e) =>
                           setDrafts((prev) => ({
                             ...prev,
                             [a.id]: { ...d, [field]: e.target.value },
                           }))
                         }
-                      />
+                      />}
                     </td>
                   ))}
                   <td className="px-2.5 py-2 text-right">

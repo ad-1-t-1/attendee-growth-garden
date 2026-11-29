@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Keep visitor totals and the no-improvement scenario in `computeVisitorOutcomes`, separate from funnel aggregation, so walk-ins cannot change registrant conversion rates.
+- After sample assumption rows are removed, expose existing decision-rule defaults as unsaved editable fallback rows; persist only on an explicit save, so configuration remains editable without reseeding event data.

@@ -59,6 +59,24 @@ function DefinitionsPage() {
       definition: "Cumulative funnel stage headcounts recorded per campaign in the database.",
     },
     {
+      metric: "Walk-ins",
+      tag: "FROM DATA",
+      source: "assumptions (key = walk_ins, base)",
+      definition: "Recorded visitors who attended without a campaign registration; excluded from the registrant funnel.",
+    },
+    {
+      metric: "Visitors",
+      tag: "CALCULATED",
+      source: "sum(campaign_funnel.attended) + walk_ins",
+      definition: "Total registrants who attended plus recorded walk-ins. The funnel's last bar remains registrants who attended only.",
+    },
+    {
+      metric: "Opted Out",
+      tag: "FROM DATA",
+      source: "campaign_funnel.opted_out",
+      definition: "Recorded opted-out count for each campaign; attendance counts are not reduced again.",
+    },
+    {
       metric: "Spend (INR)",
       tag: "FROM DATA",
       source: "campaign_funnel.spend_inr",
@@ -68,13 +86,19 @@ function DefinitionsPage() {
       metric: "Daily Spend & Registration Starts",
       tag: "FROM DATA",
       source: "daily_metrics",
-      definition: "Daily time-series of spend_inr and registration_starts per campaign.",
+      definition: "Daily time-series of spend_inr and registration_starts per campaign. Negative spend adjustments are retained exactly as supplied.",
+    },
+    {
+      metric: "Impressions / Clicks / Reported Reach / Landing-page Sessions",
+      tag: "FROM DATA",
+      source: "daily_metrics",
+      definition: "Daily campaign values imported from the supplied CSV. Reported reach is not treated as deduplicated event visitors.",
     },
     {
       metric: "Plan Targets (Revised / Launch)",
       tag: "FROM DATA",
       source: "targets",
-      definition: "Benchmark goals for identified, registrations, visitors (attended), and budget_inr by plan version.",
+      definition: "Benchmark goals for identified, registrations, total visitors (including walk-ins), and budget_inr by plan version.",
     },
     {
       metric: "Step Conversion Rates (Reg/Id, Conf/Reg)",
@@ -115,11 +139,17 @@ function DefinitionsPage() {
       definition: `Evaluated in order: SCALE if CPA <= Rs ${t.scaleMaxCpa} and Wilson 95% lower bound >= ${t.scaleMinShowLb}%; CHANGE if show rate < ${t.changeMaxShow}%; STOP if CPA > Rs ${t.stopMinCpa}; else HOLD.`,
     },
     {
-      metric: "Projected Outcome (Low / Base / High Visitors)",
+      metric: "Projected Outcome — Low Visitors",
+      tag: "CALCULATED",
+      source: "sum(campaign_funnel.attended) + walk_ins",
+      definition: "Current actual Visitors with no improvement; updates with recorded attendance and walk-ins.",
+    },
+    {
+      metric: "Projected Outcome — Base / High Visitors",
       tag: "ASSUMPTION",
       source: "assumptions (key = projected_visitors)",
       definition:
-        "Analyst-entered scenario forecast for total final event visitors. Not extrapolated automatically from funnel data.",
+        "Supplied ASSUMPTION-based model estimates for total final event visitors. Not actual attendance and not extrapolated automatically.",
     },
     {
       metric: "Decision Rule Thresholds",

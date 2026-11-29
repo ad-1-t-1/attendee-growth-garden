@@ -1,0 +1,3 @@
+ALTER TABLE public.campaign_funnel ADD COLUMN opted_out integer NOT NULL DEFAULT 0 CHECK (opted_out >= 0);
+ALTER TABLE public.daily_metrics ADD COLUMN impressions integer CHECK (impressions >= 0), ADD COLUMN clicks integer CHECK (clicks >= 0), ADD COLUMN reported_reach integer CHECK (reported_reach >= 0), ADD COLUMN landing_page_sessions integer CHECK (landing_page_sessions >= 0);
+ALTER TABLE public.daily_metrics DROP CONSTRAINT daily_metrics_spend_inr_check;
